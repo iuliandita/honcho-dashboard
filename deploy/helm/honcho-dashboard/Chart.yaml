@@ -2,8 +2,8 @@ apiVersion: v2
 name: honcho-dashboard
 description: Self-hosted web inspector for the OSS Honcho server
 type: application
-version: 1.6.3
-appVersion: 1.6.3
+version: 1.6.5
+appVersion: 1.6.5
 home: https://github.com/iuliandita/honcho-dashboard
 sources:
   - https://github.com/iuliandita/honcho-dashboard
