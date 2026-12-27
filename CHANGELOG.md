@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.5] - 2026-12-27
+
+### Fixed
+
+- When password authentication is enabled, every proxied `/api` path now
+  requires a dashboard session, not only `/api/v3` (#47).
+
+### Changed
+
+- Updated dependencies to fix audit findings within their current major
+  versions (#48).
+- The container image installs current Alpine package fixes at build time.
+- Updated the Bun dependency group and the GitHub Actions used in CI (#26, #27,
+  #42, #43).
+
 ## [1.6.3] - 2026-04-29
 
 ### Fixed

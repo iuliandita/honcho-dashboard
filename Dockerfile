@@ -17,7 +17,7 @@ RUN test -x dist/honcho-dashboard && test -d build
 FROM alpine:3.22 AS runtime
 WORKDIR /app
 
-RUN apk add --no-cache ca-certificates libstdc++
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates libstdc++
 
 COPY --from=build --chown=65532:65532 /app/dist/honcho-dashboard ./dist/honcho-dashboard
 COPY --from=build --chown=65532:65532 /app/build ./build
