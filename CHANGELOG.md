@@ -10,7 +10,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
-- Every proxied `/api` path now requires a dashboard session (#47).
+- When password authentication is enabled, every proxied `/api` path now
+  requires a dashboard session, not only `/api/v3` (#47).
 
 ### Changed
 
