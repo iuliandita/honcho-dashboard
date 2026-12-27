@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows
 
 - Updated dependencies to fix audit findings within their current major
   versions (#48).
+- The container image installs current Alpine package fixes at build time.
 - Updated the Bun dependency group and the GitHub Actions used in CI (#26, #27,
   #42, #43).
 
