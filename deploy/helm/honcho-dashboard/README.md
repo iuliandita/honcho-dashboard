@@ -29,13 +29,22 @@ ingress:
 
 `dashboardAuth.mode` defaults to `off`. Password hash and session secret have no effect until it is `password`.
 
-With an existing Secret:
+Write the sensitive values to private files, so they do not appear in process argv:
+
+```bash
+secrets=$(mktemp -d)
+printf '%s' "$HONCHO_ADMIN_TOKEN" > "$secrets/admin-token"
+printf '%s' "$DASHBOARD_AUTH_PASSWORD_HASH" > "$secrets/password-hash"
+printf '%s' "$DASHBOARD_SESSION_SECRET" > "$secrets/session-secret"
+```
+
+Then install with a Secret that you create yourself:
 
 ```bash
 kubectl create secret generic honcho-dashboard-secret \
-  --from-literal=HONCHO_ADMIN_TOKEN="$HONCHO_ADMIN_TOKEN" \
-  --from-literal=DASHBOARD_AUTH_PASSWORD_HASH="$DASHBOARD_AUTH_PASSWORD_HASH" \
-  --from-literal=DASHBOARD_SESSION_SECRET="$DASHBOARD_SESSION_SECRET"
+  --from-file=HONCHO_ADMIN_TOKEN="$secrets/admin-token" \
+  --from-file=DASHBOARD_AUTH_PASSWORD_HASH="$secrets/password-hash" \
+  --from-file=DASHBOARD_SESSION_SECRET="$secrets/session-secret"
 
 helm install dashboard ./deploy/helm/honcho-dashboard \
   -f dashboard-values.yaml \
@@ -43,19 +52,19 @@ helm install dashboard ./deploy/helm/honcho-dashboard \
   --set secret.existingSecretName=honcho-dashboard-secret
 ```
 
-If you want the chart to create the Secret, pass sensitive values from files instead of `--set` so they do not
-appear in process argv:
+Or let the chart create the Secret:
 
 ```bash
-secrets=$(mktemp -d)
-printf '%s' "$HONCHO_ADMIN_TOKEN" > "$secrets/admin-token"
-printf '%s' "$DASHBOARD_AUTH_PASSWORD_HASH" > "$secrets/password-hash"
-printf '%s' "$DASHBOARD_SESSION_SECRET" > "$secrets/session-secret"
 helm install dashboard ./deploy/helm/honcho-dashboard \
   -f dashboard-values.yaml \
   --set-file secret.adminToken="$secrets/admin-token" \
   --set-file dashboardAuth.passwordHash="$secrets/password-hash" \
   --set-file dashboardAuth.sessionSecret="$secrets/session-secret"
+```
+
+Remove the files after either install:
+
+```bash
 rm -r "$secrets"
 ```
 
