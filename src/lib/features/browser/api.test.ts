@@ -1,4 +1,4 @@
-import type { ApiClient } from '$api/client';
+import type { ApiClient } from '#api/client.ts';
 import { describe, expect, it, vi } from 'vitest';
 import { mockClient } from '../../../../tests/lib/test-utils';
 import { buildPeersQuery, buildSessionsQuery, buildWorkspacesQuery } from './api';

@@ -1,8 +1,8 @@
 /**
  * Pixel-icon barrel.
  *
- *   import Icon from '$ui/pixel/Icon.svelte';
- *   import { iconNames, type IconName } from '$ui/pixel';
+ *   import Icon from '#ui/pixel/Icon.svelte';
+ *   import { iconNames, type IconName } from '#ui/pixel/index.ts';
  *
  *   <Icon name="search" size={16} />
  */

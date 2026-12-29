@@ -1,6 +1,6 @@
 <script lang="ts">
 import { goto } from '$app/navigation';
-import { workspaceMode } from '$lib/runtime-config';
+import { workspaceMode } from '#lib/runtime-config/index.ts';
 import type { PageData } from './$types';
 
 interface Props {
@@ -12,7 +12,7 @@ const { data }: Props = $props();
 $effect(() => {
   const mode = workspaceMode(data.runtimeConfig);
   const target = mode === 'pinned' ? '/peers' : '/workspaces';
-  goto(target, { replaceState: true });
+  goto(target, { replace: true });
 });
 </script>
 

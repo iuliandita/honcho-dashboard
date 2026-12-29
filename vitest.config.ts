@@ -1,11 +1,12 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import { svelteTesting } from '@testing-library/svelte/vite';
 import { defineConfig } from 'vitest/config';
+import { kitConfig } from './vite.config';
 
 export default defineConfig({
   // svelteTesting() rewires the resolve conditions so jsdom-based component tests
   // get the browser build of Svelte (mount/unmount), not the SSR shim.
-  plugins: [sveltekit(), svelteTesting()],
+  plugins: [sveltekit(kitConfig), svelteTesting()],
   test: {
     include: ['tests/**/*.test.ts', 'src/**/*.test.ts'],
     coverage: {

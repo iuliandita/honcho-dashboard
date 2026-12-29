@@ -1,9 +1,9 @@
 <script lang="ts">
-import { t } from '$lib/i18n';
-import { getLocaleContext } from '$lib/settings/context';
-import EmptyArchive from '$ui/ascii/EmptyArchive.svelte';
-import EmptyState from '$ui/primitives/EmptyState.svelte';
-import ErrorState from '$ui/primitives/ErrorState.svelte';
+import { t } from '#lib/i18n/index.ts';
+import { getLocaleContext } from '#lib/settings/context.ts';
+import EmptyArchive from '#ui/ascii/EmptyArchive.svelte';
+import EmptyState from '#ui/primitives/EmptyState.svelte';
+import ErrorState from '#ui/primitives/ErrorState.svelte';
 import type { InfiniteData } from '@tanstack/query-core';
 import type { CreateInfiniteQueryResult } from '@tanstack/svelte-query';
 import { onMount } from 'svelte';

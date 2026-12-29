@@ -1,6 +1,6 @@
 <script lang="ts">
-import { formatAbsolute } from '$features/messages/format';
-import Icon from '$ui/pixel/Icon.svelte';
+import { formatAbsolute } from '#features/messages/format.ts';
+import Icon from '#ui/pixel/Icon.svelte';
 import type { RepresentationItem } from './api';
 
 interface Props {

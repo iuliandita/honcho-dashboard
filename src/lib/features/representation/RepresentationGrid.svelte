@@ -1,8 +1,8 @@
 <script lang="ts">
-import { t } from '$lib/i18n';
-import { getLocaleContext } from '$lib/settings/context';
-import EmptyMemory from '$ui/ascii/EmptyMemory.svelte';
-import EmptyState from '$ui/primitives/EmptyState.svelte';
+import { t } from '#lib/i18n/index.ts';
+import { getLocaleContext } from '#lib/settings/context.ts';
+import EmptyMemory from '#ui/ascii/EmptyMemory.svelte';
+import EmptyState from '#ui/primitives/EmptyState.svelte';
 import RepresentationCard from './RepresentationCard.svelte';
 import TopicChip from './TopicChip.svelte';
 import type { RepresentationResponse } from './api';

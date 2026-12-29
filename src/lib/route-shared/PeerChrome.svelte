@@ -1,8 +1,8 @@
 <script lang="ts">
 import { page } from '$app/state';
-import { type MessageKey, t } from '$lib/i18n';
-import { peerPath, peerTabPath, workspacePath } from '$lib/routing/paths';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
+import { type MessageKey, t } from '#lib/i18n/index.ts';
+import { peerPath, peerTabPath, workspacePath } from '#lib/routing/paths.ts';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
 import { type Snippet, getContext } from 'svelte';
 
 interface Props {

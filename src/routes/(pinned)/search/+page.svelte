@@ -1,5 +1,5 @@
 <script lang="ts">
-import WorkspaceSearchRoute from '$lib/route-shared/WorkspaceSearchRoute.svelte';
+import WorkspaceSearchRoute from '#lib/route-shared/WorkspaceSearchRoute.svelte';
 import type { PageData } from './$types';
 
 interface Props {

@@ -1,6 +1,6 @@
 <script lang="ts">
-import WorkspaceSearchRoute from '$lib/route-shared/WorkspaceSearchRoute.svelte';
-import { peerCollectionPath } from '$lib/routing/paths';
+import WorkspaceSearchRoute from '#lib/route-shared/WorkspaceSearchRoute.svelte';
+import { peerCollectionPath } from '#lib/routing/paths.ts';
 import type { PageData } from './$types';
 
 interface Props {

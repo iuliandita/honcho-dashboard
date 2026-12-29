@@ -1,6 +1,6 @@
 <script lang="ts">
-import { invalidateAll } from '$app/navigation';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
+import { refreshAll } from '$app/navigation';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
 import type { Snippet } from 'svelte';
 import LoginScreen from './LoginScreen.svelte';
 import { fetchAuthStatus, login, logout } from './api';
@@ -30,7 +30,7 @@ async function refresh() {
 async function submit(password: string) {
   await login(password);
   authenticated = true;
-  await invalidateAll();
+  await refreshAll();
 }
 
 export async function signOut() {

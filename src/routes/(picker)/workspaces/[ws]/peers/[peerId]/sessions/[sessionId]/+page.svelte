@@ -1,5 +1,5 @@
 <script lang="ts">
-import SessionMessagesRoute from '$lib/route-shared/SessionMessagesRoute.svelte';
+import SessionMessagesRoute from '#lib/route-shared/SessionMessagesRoute.svelte';
 import type { PageData } from './$types';
 
 interface Props {
