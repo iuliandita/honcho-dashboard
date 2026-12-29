@@ -75,31 +75,42 @@ jobs:
       - name: Verify tag matches package version
         run: test "${{ steps.tag.outputs.version }}" = "$(bun -e "console.log(require('./package.json').version)")"
 
-      - name: Build & push multi-arch image
+      # Pushed without a tag, so nothing public points at it until the scan passes.
+      - name: Build & push multi-arch image by digest
+        id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
-          push: true
           platforms: linux/amd64,linux/arm64
-          tags: |
-            ghcr.io/${{ github.repository }}:${{ steps.tag.outputs.version }}
-            ghcr.io/${{ github.repository }}:${{ steps.tag.outputs.major }}
-            ghcr.io/${{ github.repository }}:latest
+          outputs: type=image,name=ghcr.io/${{ github.repository }},push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Scan image
+        env:
+          IMAGE: ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}
+        run: |
+          for platform in linux/amd64 linux/arm64; do
+            docker run --rm "aquasec/trivy:${TRIVY_VERSION}" \
+              image --platform "$platform" --severity HIGH,CRITICAL --exit-code 1 --no-progress "$IMAGE"
+          done
 
       - name: Generate SBOM
         uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
         with:
-          image: ghcr.io/${{ github.repository }}:${{ steps.tag.outputs.version }}
+          image: ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}
           format: spdx-json
           output-file: sbom.spdx.json
 
-      - name: Scan published image
+      - name: Tag image
+        env:
+          REPO: ghcr.io/${{ github.repository }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          MAJOR: ${{ steps.tag.outputs.major }}
         run: |
-          docker run --rm "aquasec/trivy:${TRIVY_VERSION}" \
-            image --severity HIGH,CRITICAL --exit-code 1 --no-progress \
-            "ghcr.io/${{ github.repository }}:${{ steps.tag.outputs.version }}"
+          docker buildx imagetools create \
+            -t "$REPO:$VERSION" -t "$REPO:$MAJOR" -t "$REPO:latest" "$REPO@$DIGEST"
 
       - name: Attach SBOM to release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
