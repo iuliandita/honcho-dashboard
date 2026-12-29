@@ -1,15 +1,15 @@
 <script lang="ts">
-import { createApiClient } from '$api/client';
-import { replaceState } from '$app/navigation';
+import { createApiClient } from '#api/client.ts';
+import { goto } from '$app/navigation';
 import { page } from '$app/state';
-import SearchInput from '$features/search/SearchInput.svelte';
-import SearchResults from '$features/search/SearchResults.svelte';
-import { type SearchResponse, type SearchResult, buildWorkspaceSearchQuery } from '$features/search/api';
-import { t } from '$lib/i18n';
-import { segment } from '$lib/routing/paths';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
-import Pane from '$ui/primitives/Pane.svelte';
-import PaneHeader from '$ui/primitives/PaneHeader.svelte';
+import SearchInput from '#features/search/SearchInput.svelte';
+import SearchResults from '#features/search/SearchResults.svelte';
+import { type SearchResponse, type SearchResult, buildWorkspaceSearchQuery } from '#features/search/api.ts';
+import { t } from '#lib/i18n/index.ts';
+import { segment } from '#lib/routing/paths.ts';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
+import Pane from '#ui/primitives/Pane.svelte';
+import PaneHeader from '#ui/primitives/PaneHeader.svelte';
 import { createQuery } from '@tanstack/svelte-query';
 import { getContext } from 'svelte';
 
@@ -46,7 +46,7 @@ function syncUrl(q: string, topic: string | null) {
   if (topic) params.set('topic', topic);
   const search = params.toString();
   const url = search ? `${page.url.pathname}?${search}` : page.url.pathname;
-  replaceState(url, page.state);
+  void goto(url, { shallow: true, replace: true, state: page.state });
 }
 
 function commit(q: string) {

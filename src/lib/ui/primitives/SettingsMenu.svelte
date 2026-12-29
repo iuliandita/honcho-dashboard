@@ -1,9 +1,9 @@
 <script lang="ts">
-import { type MessageKey, localeOptions, t } from '$lib/i18n';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
-import { FONT_SCALES, type FontScale, type Locale, THEMES, type Theme } from '$lib/settings/preferences';
-import type { IconName } from '$ui/pixel';
-import Icon from '$ui/pixel/Icon.svelte';
+import { type MessageKey, localeOptions, t } from '#lib/i18n/index.ts';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
+import { FONT_SCALES, type FontScale, type Locale, THEMES, type Theme } from '#lib/settings/preferences.ts';
+import type { IconName } from '#ui/pixel/index.ts';
+import Icon from '#ui/pixel/Icon.svelte';
 
 interface Props {
   settings: AppSettings;

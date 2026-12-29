@@ -1,7 +1,7 @@
-import type { ApiClient } from '$api/client';
-import { keys } from '$api/keys';
-import type { components } from '$lib/honcho/types';
-import { honchoApiPaths } from '$lib/routing/paths';
+import type { ApiClient } from '#api/client.ts';
+import { keys } from '#api/keys.ts';
+import type { components } from '#lib/honcho/types.ts';
+import { honchoApiPaths } from '#lib/routing/paths.ts';
 
 export interface SearchResult {
   id: string;

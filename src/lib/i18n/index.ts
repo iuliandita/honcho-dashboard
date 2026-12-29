@@ -1,4 +1,4 @@
-import type { Locale } from '$lib/settings/preferences';
+import type { Locale } from '#lib/settings/preferences.ts';
 import { de } from './catalogs/de';
 import { en } from './catalogs/en';
 

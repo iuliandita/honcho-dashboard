@@ -1,4 +1,4 @@
-import { parseErrorBody } from '$api/errors';
+import { parseErrorBody } from '#api/errors.ts';
 
 export interface AuthStatus {
   enabled: boolean;

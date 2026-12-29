@@ -1,11 +1,11 @@
 <script lang="ts">
-import TopicChip from '$features/representation/TopicChip.svelte';
-import { t } from '$lib/i18n';
-import { getLocaleContext } from '$lib/settings/context';
-import EmptyArchive from '$ui/ascii/EmptyArchive.svelte';
-import EmptySearch from '$ui/ascii/EmptySearch.svelte';
-import EmptyState from '$ui/primitives/EmptyState.svelte';
-import ErrorState from '$ui/primitives/ErrorState.svelte';
+import TopicChip from '#features/representation/TopicChip.svelte';
+import { t } from '#lib/i18n/index.ts';
+import { getLocaleContext } from '#lib/settings/context.ts';
+import EmptyArchive from '#ui/ascii/EmptyArchive.svelte';
+import EmptySearch from '#ui/ascii/EmptySearch.svelte';
+import EmptyState from '#ui/primitives/EmptyState.svelte';
+import ErrorState from '#ui/primitives/ErrorState.svelte';
 import type { CreateQueryResult } from '@tanstack/svelte-query';
 import ResultCard from './ResultCard.svelte';
 import type { SearchResponse, SearchResult } from './api';

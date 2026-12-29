@@ -1,9 +1,9 @@
 <script lang="ts" generics="T extends { id: string }">
-import type { HonchoApiError } from '$api/errors';
-import { t } from '$lib/i18n';
-import { getLocaleContext } from '$lib/settings/context';
-import EmptyState from '$ui/primitives/EmptyState.svelte';
-import ErrorState from '$ui/primitives/ErrorState.svelte';
+import type { HonchoApiError } from '#api/errors.ts';
+import { t } from '#lib/i18n/index.ts';
+import { getLocaleContext } from '#lib/settings/context.ts';
+import EmptyState from '#ui/primitives/EmptyState.svelte';
+import ErrorState from '#ui/primitives/ErrorState.svelte';
 import type { Snippet } from 'svelte';
 
 interface Props {

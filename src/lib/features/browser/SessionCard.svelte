@@ -1,5 +1,5 @@
 <script lang="ts">
-import { formatAbsolute } from '$features/messages/format';
+import { formatAbsolute } from '#features/messages/format.ts';
 import type { SessionSummary } from './api';
 
 interface Props {

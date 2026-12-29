@@ -1,6 +1,6 @@
 <script lang="ts">
-import { t } from '$lib/i18n';
-import { getLocaleContext } from '$lib/settings/context';
+import { t } from '#lib/i18n/index.ts';
+import { getLocaleContext } from '#lib/settings/context.ts';
 import { onDestroy } from 'svelte';
 
 interface Props {

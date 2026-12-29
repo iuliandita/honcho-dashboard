@@ -1,5 +1,5 @@
 <script lang="ts">
-import PeerProfileRoute from '$lib/route-shared/PeerProfileRoute.svelte';
+import PeerProfileRoute from '#lib/route-shared/PeerProfileRoute.svelte';
 import type { PageData } from './$types';
 
 interface Props {

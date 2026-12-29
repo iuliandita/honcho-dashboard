@@ -1,7 +1,7 @@
-import type { ClientFetch } from '$api/client';
-import { HonchoApiError, parseErrorBody } from '$api/errors';
-import type { components } from '$lib/honcho/types';
-import { honchoApiPaths } from '$lib/routing/paths';
+import type { ClientFetch } from '#api/client.ts';
+import { HonchoApiError, parseErrorBody } from '#api/errors.ts';
+import type { components } from '#lib/honcho/types.ts';
+import { honchoApiPaths } from '#lib/routing/paths.ts';
 import type { ChatEvent } from './events';
 import { createSseParser } from './parse-sse';
 

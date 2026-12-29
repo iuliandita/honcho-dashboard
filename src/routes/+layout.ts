@@ -1,4 +1,4 @@
-import { fetchRuntimeConfig } from '$lib/runtime-config';
+import { fetchRuntimeConfig } from '#lib/runtime-config/index.ts';
 import type { LayoutLoad } from './$types';
 
 export const ssr = false; // adapter-static + SPA-only client rendering

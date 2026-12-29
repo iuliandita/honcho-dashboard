@@ -53,6 +53,8 @@ Open <http://localhost:3000>.
 
 ## Develop locally
 
+Use Bun 1.3.11 (the CI version) and Node.js 22.17 or later.
+
 ```bash
 bun install
 bun run codegen

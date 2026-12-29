@@ -1,6 +1,6 @@
 <script lang="ts">
-import { formatRelative } from '$features/messages/format';
-import Icon from '$ui/pixel/Icon.svelte';
+import { formatRelative } from '#features/messages/format.ts';
+import Icon from '#ui/pixel/Icon.svelte';
 import type { SearchResult } from './api';
 
 interface Props {

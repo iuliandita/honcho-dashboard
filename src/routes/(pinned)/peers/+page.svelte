@@ -1,13 +1,13 @@
 <script lang="ts">
-import { createApiClient } from '$api/client';
-import PaneList from '$features/browser/PaneList.svelte';
-import PeerCard from '$features/browser/PeerCard.svelte';
-import { type PeerSummary, buildPeersQuery } from '$features/browser/api';
-import { t } from '$lib/i18n';
-import { peerPath } from '$lib/routing/paths';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
-import Pane from '$ui/primitives/Pane.svelte';
-import PaneHeader from '$ui/primitives/PaneHeader.svelte';
+import { createApiClient } from '#api/client.ts';
+import PaneList from '#features/browser/PaneList.svelte';
+import PeerCard from '#features/browser/PeerCard.svelte';
+import { type PeerSummary, buildPeersQuery } from '#features/browser/api.ts';
+import { t } from '#lib/i18n/index.ts';
+import { peerPath } from '#lib/routing/paths.ts';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
+import Pane from '#ui/primitives/Pane.svelte';
+import PaneHeader from '#ui/primitives/PaneHeader.svelte';
 import { createQuery } from '@tanstack/svelte-query';
 import { getContext } from 'svelte';
 import type { PageData } from './$types';

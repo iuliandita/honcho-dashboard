@@ -1,7 +1,7 @@
 <script lang="ts">
-import { localeOptions, t } from '$lib/i18n';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
-import BrandMark from '$ui/ascii/BrandMark.svelte';
+import { localeOptions, t } from '#lib/i18n/index.ts';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
+import BrandMark from '#ui/ascii/BrandMark.svelte';
 
 interface Props {
   settings: AppSettings;

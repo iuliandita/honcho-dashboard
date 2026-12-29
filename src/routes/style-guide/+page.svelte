@@ -1,6 +1,6 @@
 <script lang="ts">
-import { iconNames } from '$ui/pixel';
-import Icon from '$ui/pixel/Icon.svelte';
+import { iconNames } from '#ui/pixel/index.ts';
+import Icon from '#ui/pixel/Icon.svelte';
 import { onMount } from 'svelte';
 
 const colorTokens = [

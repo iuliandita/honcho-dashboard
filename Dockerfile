@@ -3,6 +3,9 @@
 FROM oven/bun:1.3.11-alpine AS build
 WORKDIR /app
 
+# SvelteKit uses Node.js worker threads to analyze routes and generate the SPA fallback.
+RUN apk add --no-cache nodejs
+
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 

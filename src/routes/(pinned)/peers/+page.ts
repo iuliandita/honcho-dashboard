@@ -1,5 +1,5 @@
-import { createApiClient } from '$api/client';
-import { buildPeersQuery } from '$features/browser/api';
+import { createApiClient } from '#api/client.ts';
+import { buildPeersQuery } from '#features/browser/api.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ fetch, parent }) => {

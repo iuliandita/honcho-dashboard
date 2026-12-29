@@ -1,8 +1,8 @@
-import { type ClientFetch, createApiClient } from '$api/client';
-import { buildSessionMessagesQuery } from '$features/messages/api';
-import { buildPeerProfileQuery } from '$features/profile/api';
-import { buildPeerRepresentationQuery } from '$features/representation/api';
-import { buildWorkspaceSearchQuery } from '$features/search/api';
+import { type ClientFetch, createApiClient } from '#api/client.ts';
+import { buildSessionMessagesQuery } from '#features/messages/api.ts';
+import { buildPeerProfileQuery } from '#features/profile/api.ts';
+import { buildPeerRepresentationQuery } from '#features/representation/api.ts';
+import { buildWorkspaceSearchQuery } from '#features/search/api.ts';
 
 type PeerParent = () => Promise<{ workspaceId: string; peerId: string }>;
 type WorkspaceParent = () => Promise<{ workspaceId: string }>;

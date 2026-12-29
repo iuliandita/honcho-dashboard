@@ -1,9 +1,9 @@
 <script lang="ts">
-import { keys } from '$api/keys';
-import { t } from '$lib/i18n';
-import { getLocaleContext } from '$lib/settings/context';
-import EmptyState from '$ui/primitives/EmptyState.svelte';
-import ErrorState from '$ui/primitives/ErrorState.svelte';
+import { keys } from '#api/keys.ts';
+import { t } from '#lib/i18n/index.ts';
+import { getLocaleContext } from '#lib/settings/context.ts';
+import EmptyState from '#ui/primitives/EmptyState.svelte';
+import ErrorState from '#ui/primitives/ErrorState.svelte';
 import { useQueryClient } from '@tanstack/svelte-query';
 import { ChatStream } from './ChatStream.svelte';
 

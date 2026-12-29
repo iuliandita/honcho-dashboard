@@ -1,5 +1,5 @@
 <script lang="ts">
-import PeerChatRoute from '$lib/route-shared/PeerChatRoute.svelte';
+import PeerChatRoute from '#lib/route-shared/PeerChatRoute.svelte';
 import type { PageData } from './$types';
 
 interface Props {

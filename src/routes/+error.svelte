@@ -1,10 +1,10 @@
 <script lang="ts">
 import { page } from '$app/state';
-import { t } from '$lib/i18n';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
-import Divider from '$ui/ascii/Divider.svelte';
-import ErrorMark from '$ui/ascii/ErrorMark.svelte';
-import Icon from '$ui/pixel/Icon.svelte';
+import { t } from '#lib/i18n/index.ts';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
+import Divider from '#ui/ascii/Divider.svelte';
+import ErrorMark from '#ui/ascii/ErrorMark.svelte';
+import Icon from '#ui/pixel/Icon.svelte';
 import { getContext } from 'svelte';
 
 const settings = getContext<AppSettings>('app-settings');

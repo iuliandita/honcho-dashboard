@@ -1,5 +1,5 @@
 <script lang="ts">
-import PeerChrome from '$lib/route-shared/PeerChrome.svelte';
+import PeerChrome from '#lib/route-shared/PeerChrome.svelte';
 import type { Snippet } from 'svelte';
 import type { LayoutData } from './$types';
 

@@ -1,14 +1,14 @@
 <script lang="ts">
-import { createApiClient } from '$api/client';
-import ProfileMarkdown from '$features/profile/ProfileMarkdown.svelte';
-import { type ProfileResponse, buildPeerProfileQuery } from '$features/profile/api';
-import { t } from '$lib/i18n';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
-import EmptyProfile from '$ui/ascii/EmptyProfile.svelte';
-import EmptyState from '$ui/primitives/EmptyState.svelte';
-import ErrorState from '$ui/primitives/ErrorState.svelte';
-import Pane from '$ui/primitives/Pane.svelte';
-import PaneHeader from '$ui/primitives/PaneHeader.svelte';
+import { createApiClient } from '#api/client.ts';
+import ProfileMarkdown from '#features/profile/ProfileMarkdown.svelte';
+import { type ProfileResponse, buildPeerProfileQuery } from '#features/profile/api.ts';
+import { t } from '#lib/i18n/index.ts';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
+import EmptyProfile from '#ui/ascii/EmptyProfile.svelte';
+import EmptyState from '#ui/primitives/EmptyState.svelte';
+import ErrorState from '#ui/primitives/ErrorState.svelte';
+import Pane from '#ui/primitives/Pane.svelte';
+import PaneHeader from '#ui/primitives/PaneHeader.svelte';
 import { createQuery } from '@tanstack/svelte-query';
 import { getContext } from 'svelte';
 

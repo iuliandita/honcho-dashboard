@@ -1,9 +1,9 @@
 <script lang="ts">
-import { formatAbsolute, formatRelative } from '$features/messages/format';
-import { t } from '$lib/i18n';
-import { getLocaleContext } from '$lib/settings/context';
-import EmptyProfile from '$ui/ascii/EmptyProfile.svelte';
-import EmptyState from '$ui/primitives/EmptyState.svelte';
+import { formatAbsolute, formatRelative } from '#features/messages/format.ts';
+import { t } from '#lib/i18n/index.ts';
+import { getLocaleContext } from '#lib/settings/context.ts';
+import EmptyProfile from '#ui/ascii/EmptyProfile.svelte';
+import EmptyState from '#ui/primitives/EmptyState.svelte';
 import type { ProfileResponse } from './api';
 import { renderMarkdown } from './markdown';
 

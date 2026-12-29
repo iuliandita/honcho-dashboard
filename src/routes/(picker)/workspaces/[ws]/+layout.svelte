@@ -1,9 +1,9 @@
 <script lang="ts">
 import { page } from '$app/state';
-import { t } from '$lib/i18n';
-import { searchPath } from '$lib/routing/paths';
-import type { AppSettings } from '$lib/settings/AppSettings.svelte';
-import Icon from '$ui/pixel/Icon.svelte';
+import { t } from '#lib/i18n/index.ts';
+import { searchPath } from '#lib/routing/paths.ts';
+import type { AppSettings } from '#lib/settings/AppSettings.svelte.ts';
+import Icon from '#ui/pixel/Icon.svelte';
 import { type Snippet, getContext } from 'svelte';
 import type { LayoutData } from './$types';
 
