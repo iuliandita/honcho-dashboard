@@ -73,6 +73,7 @@ transforms, jsdom setup, and Playwright fixtures.
 bun run check
 bun run lint
 bun run test
+bun run test:e2e:install  # once, installs chromium
 bun run test:e2e
 ```
 

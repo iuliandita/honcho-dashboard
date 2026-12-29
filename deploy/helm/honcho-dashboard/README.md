@@ -5,49 +5,70 @@ Self-hosted Honcho inspector. Renders the same Deployment / Service / Ingress / 
 
 ## Install
 
+Put the auth mode and the ingress in a values file. `ingress.hosts` and `ingress.tls` are lists, so
+`--set 'ingress.hosts[0].host=...'` would drop the default path and keep the placeholder TLS host.
+
+```yaml
+# dashboard-values.yaml
+honcho:
+  apiBase: https://honcho.example.com
+dashboardAuth:
+  mode: password
+ingress:
+  enabled: true
+  hosts:
+    - host: dashboard.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: honcho-dashboard-tls
+      hosts:
+        - dashboard.example.com
+```
+
+`dashboardAuth.mode` defaults to `off`. Password hash and session secret have no effect until it is `password`.
+
+Write the sensitive values to private files, so they do not appear in process argv:
+
+```bash
+secrets=$(mktemp -d)
+printf '%s' "$HONCHO_ADMIN_TOKEN" > "$secrets/admin-token"
+printf '%s' "$DASHBOARD_AUTH_PASSWORD_HASH" > "$secrets/password-hash"
+printf '%s' "$DASHBOARD_SESSION_SECRET" > "$secrets/session-secret"
+```
+
+Then install with a Secret that you create yourself:
+
 ```bash
 kubectl create secret generic honcho-dashboard-secret \
-  --from-literal=HONCHO_ADMIN_TOKEN="$HONCHO_ADMIN_TOKEN" \
-  --from-literal=DASHBOARD_AUTH_PASSWORD_HASH="$DASHBOARD_AUTH_PASSWORD_HASH" \
-  --from-literal=DASHBOARD_SESSION_SECRET="$DASHBOARD_SESSION_SECRET"
+  --from-file=HONCHO_ADMIN_TOKEN="$secrets/admin-token" \
+  --from-file=DASHBOARD_AUTH_PASSWORD_HASH="$secrets/password-hash" \
+  --from-file=DASHBOARD_SESSION_SECRET="$secrets/session-secret"
 
 helm install dashboard ./deploy/helm/honcho-dashboard \
-  --set honcho.apiBase=https://honcho.example.com \
+  -f dashboard-values.yaml \
   --set secret.create=false \
-  --set secret.existingSecretName=honcho-dashboard-secret \
-  --set ingress.enabled=true \
-  --set ingress.hosts[0].host=dashboard.example.com
+  --set secret.existingSecretName=honcho-dashboard-secret
 ```
 
-If you want the chart to create the Secret, pass sensitive values from files instead of `--set` so they do not
-appear in process argv:
-
-```bash
-printf '%s' "$HONCHO_ADMIN_TOKEN" > /tmp/honcho-admin-token
-printf '%s' "$DASHBOARD_AUTH_PASSWORD_HASH" > /tmp/honcho-dashboard-password-hash
-helm install dashboard ./deploy/helm/honcho-dashboard \
-  --set honcho.apiBase=https://honcho.example.com \
-  --set-file secret.adminToken=/tmp/honcho-admin-token \
-  --set dashboardAuth.mode=password \
-  --set dashboardAuth.sessionSecret="$DASHBOARD_SESSION_SECRET" \
-  --set-file dashboardAuth.passwordHash=/tmp/honcho-dashboard-password-hash \
-  --set ingress.enabled=true \
-  --set ingress.hosts[0].host=dashboard.example.com
-rm /tmp/honcho-admin-token /tmp/honcho-dashboard-password-hash
-```
-
-Enable shared-password auth by setting `dashboardAuth.mode=password` and providing
-`dashboardAuth.sessionSecret` plus either `dashboardAuth.passwordHash` (preferred) or
-`dashboardAuth.password`:
+Or let the chart create the Secret:
 
 ```bash
 helm install dashboard ./deploy/helm/honcho-dashboard \
-  --set honcho.apiBase=https://honcho.example.com \
-  --set-file secret.adminToken=/tmp/honcho-admin-token \
-  --set dashboardAuth.mode=password \
-  --set dashboardAuth.sessionSecret="$DASHBOARD_SESSION_SECRET" \
-  --set-file dashboardAuth.passwordHash=/tmp/honcho-dashboard-password-hash
+  -f dashboard-values.yaml \
+  --set-file secret.adminToken="$secrets/admin-token" \
+  --set-file dashboardAuth.passwordHash="$secrets/password-hash" \
+  --set-file dashboardAuth.sessionSecret="$secrets/session-secret"
 ```
+
+Remove the files after either install:
+
+```bash
+rm -r "$secrets"
+```
+
+For a simple install, `dashboardAuth.password` can replace `dashboardAuth.passwordHash`.
 
 The dashboard is an admin-token BFF. Keep it on a trusted operator network. Shared-password auth protects the
 dashboard shell and proxied Honcho API requests, but it is intentionally not a multi-user or role-based system.
