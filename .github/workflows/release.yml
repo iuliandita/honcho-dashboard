@@ -101,6 +101,8 @@ jobs:
           image: ghcr.io/${{ github.repository }}@${{ steps.build.outputs.digest }}
           format: spdx-json
           output-file: sbom.spdx.json
+          # The last step attaches it, after the tags have moved.
+          upload-release-assets: false
 
       - name: Tag image
         env:
