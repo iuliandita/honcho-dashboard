@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The dashboard now ships the favicon that its page links to (#54).
+
 ## [1.6.5] - 2026-12-27
 
 ### Fixed
